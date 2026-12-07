@@ -6,21 +6,37 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint . --max-warnings=0",
+    "format": "prettier --write \"**/*.{ts,tsx,mjs,css,json}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,mjs,css,json}\"",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run",
+    "test:ui": "playwright test",
+    "token:local": "node scripts/issue-token.mjs --local",
+    "eval:chat": "node scripts/eval-chat.mjs",
+    "eval:conversations": "node scripts/eval-conversations.mjs"
   },
   "dependencies": {
+    "@google/genai": "^3.7.0",
+    "@netlify/blobs": "^11.1.12",
+    "franc-min": "^6.2.0",
     "next": "16.5.0",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "server-only": "^0.0.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
     "@tailwindcss/turbopack": "4.3.3",
-    "@types/node": "^20",
+    "@types/node": "^24.19.4",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.0",
+    "prettier": "3.10.2",
     "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^5.1.2"
   }
 }

@@ -1,0 +1,172 @@
+{
+  "facts": [
+    {
+      "id": "role",
+      "source": "profile_summary",
+      "visibility": "candidate_public",
+      "pl": "Nazywam się Sebastian Kliś. Jestem frontend developerem i mam ponad cztery lata doświadczenia komercyjnego w tworzeniu, modernizacji i utrzymaniu aplikacji webowych.",
+      "en": "My name is Sebastian Kliś. I am a frontend developer with over four years of commercial experience building, modernizing and maintaining web applications."
+    },
+    {
+      "id": "recruitment_email",
+      "source": "cv_contact",
+      "visibility": "candidate_public",
+      "pl": "Mój adres e-mail do kontaktu w sprawie rekrutacji to",
+      "en": "My email address for recruitment is"
+    },
+    {
+      "id": "main_stack",
+      "source": "profile_summary",
+      "visibility": "candidate_public",
+      "pl": "Moje główne technologie to React, Next.js, TypeScript i JavaScript. Pracowałem też z Vue.js i Adobe Experience Managerem (AEM) przy aplikacjach dla dużej organizacji.",
+      "en": "My main technologies are React, Next.js, TypeScript and JavaScript. I have also worked with Vue.js and Adobe Experience Manager (AEM) on enterprise applications."
+    },
+    {
+      "id": "ttms_role",
+      "source": "cv_ttms",
+      "visibility": "candidate_public",
+      "pl": "Od stycznia do października 2026 roku pracowałem jako frontend developer w Transition Technologies Managed Services (TTMS) przy projektach dla Roche.",
+      "en": "From January to October 2026 I worked as a frontend developer at Transition Technologies Managed Services (TTMS) on projects for Roche."
+    },
+    {
+      "id": "roche_maintenance",
+      "source": "cv_ttms",
+      "visibility": "candidate_public",
+      "pl": "W projektach Roche utrzymywałem aplikacje Vue 2 i Vue 3 osadzone w AEM. Poprawiałem błędy i użyteczność oraz dostosowywałem interfejsy do wymagań dostępności.",
+      "en": "On Roche projects I maintained Vue 2 and Vue 3 applications in AEM. I fixed bugs, addressed usability issues and worked on accessibility requirements."
+    },
+    {
+      "id": "roche_components",
+      "source": "cv_ttms",
+      "visibility": "candidate_public",
+      "pl": "W Vue 3 tworzyłem komponenty do wspólnej biblioteki Roche i integrowałem je z aplikacjami opartymi na AEM.",
+      "en": "I built Vue 3 components for Roche’s shared web component library and integrated them into AEM applications."
+    },
+    {
+      "id": "roche_teams",
+      "source": "cv_ttms",
+      "visibility": "candidate_public",
+      "pl": "Przy aplikacjach Roche współpracowałem z dwoma zespołami deweloperskimi. Brałem też udział w osobnym projekcie wykorzystującym React.",
+      "en": "I collaborated with two development teams on Roche applications and also contributed to a separate React project."
+    },
+    {
+      "id": "h2b_role",
+      "source": "cv_h2b",
+      "visibility": "candidate_public",
+      "pl": "Od lipca do października 2025 roku pracowałem jako frontend developer w H2B Group przy projektach dla Disney i Remitly.",
+      "en": "From July to October 2025 I worked as a frontend developer at H2B Group on projects for Disney and Remitly."
+    },
+    {
+      "id": "video_api",
+      "source": "cv_h2b",
+      "visibility": "candidate_public",
+      "pl": "W aplikacji Disney do edycji wideo, zbudowanej w Next.js, przeprowadziłem migrację do nowej wersji API. Zastąpiłem stare endpointy i dostosowałem logikę żądań w warstwie usług.",
+      "en": "I migrated Disney’s Next.js video-editing application to a new API version. I replaced legacy endpoints and updated the request and service-layer logic."
+    },
+    {
+      "id": "conference_build",
+      "source": "cv_h2b",
+      "visibility": "candidate_public",
+      "pl": "Jako główny programista zbudowałem od zera stronę konferencyjną Remitly w Next.js. Przygotowałem interfejs z licznymi animacjami.",
+      "en": "I was the primary developer of Remitly’s conference website. I built it from scratch in Next.js and implemented an animation-heavy interface."
+    },
+    {
+      "id": "conference_stages",
+      "source": "cv_h2b",
+      "visibility": "candidate_public",
+      "pl": "Przed konferencją Remitly strona pokazywała odliczanie. Podczas wydarzenia umożliwiała oglądanie transmisji na żywo, a po zakończeniu udostępniała nagranie.",
+      "en": "Before the Remitly conference, the site showed a countdown. During the event it offered live video streaming, and afterwards it provided access to the recording."
+    },
+    {
+      "id": "mobile_ab",
+      "source": "cv_h2b",
+      "visibility": "candidate_public",
+      "pl": "W aplikacji mobilnej Remitly opartej na React Native wdrażałem eksperymenty A/B i warianty funkcji.",
+      "en": "In Remitly’s React Native mobile application I implemented A/B experiments and feature variations."
+    },
+    {
+      "id": "microservices_integration",
+      "source": "cv_h2b",
+      "visibility": "candidate_public",
+      "pl": "Analizowałem mikroserwisy w Go i Javie w kilku repozytoriach. Wspólnie z zespołami, które je rozwijały, ustalałem, gdzie podłączyć eksperymenty i przełączniki funkcji.",
+      "en": "I analyzed Go and Java microservices across several repositories and worked with their development teams to identify integration points for experiments and feature toggles."
+    },
+    {
+      "id": "gardens_role",
+      "source": "cv_digital_gardens",
+      "visibility": "candidate_public",
+      "pl": "Od maja 2023 do czerwca 2025 roku pracowałem jako frontend developer w Digital Gardens.",
+      "en": "From May 2023 to June 2025 I worked as a frontend developer at Digital Gardens."
+    },
+    {
+      "id": "gardens_rebuild",
+      "source": "cv_digital_gardens",
+      "visibility": "candidate_public",
+      "pl": "W Digital Gardens brałem udział w przebudowie głównej aplikacji w React. Zastąpiliśmy frontend złożony z kilku zewnętrznych rozwiązań architekturą, którą łatwiej było utrzymać.",
+      "en": "At Digital Gardens I helped rebuild the main application in React. We replaced a frontend made up of several third-party solutions with a more consistent architecture that was easier to maintain."
+    },
+    {
+      "id": "gardens_tools",
+      "source": "cv_digital_gardens",
+      "visibility": "candidate_public",
+      "pl": "W Digital Gardens tworzyłem w React i Pythonie wewnętrzne narzędzia do analizy i wizualizacji danych.",
+      "en": "At Digital Gardens I built internal data analysis and visualization tools using React and Python."
+    },
+    {
+      "id": "gardens_chart_export",
+      "source": "candidate_data_tools",
+      "visibility": "candidate_public",
+      "pl": "Z mojego narzędzia w Digital Gardens korzystali pracownicy firmy, także osoby nietechniczne. Mogli wgrać tabelę z danymi, uzyskać wykres i zapisać go jako PDF lub JPG.",
+      "en": "Company employees at Digital Gardens, including non-technical staff, used my tool. They could upload a table of data, generate a chart and save it as a PDF or JPG."
+    },
+    {
+      "id": "gardens_users",
+      "source": "cv_digital_gardens",
+      "visibility": "candidate_public",
+      "pl": "W Digital Gardens rozmawiałem bezpośrednio z użytkownikami nietechnicznymi, żeby zrozumieć ich potrzeby i przełożyć wymagania biznesowe na rozwiązania webowe.",
+      "en": "At Digital Gardens I worked directly with non-technical users to understand their needs and translate business requirements into web-based solutions."
+    },
+    {
+      "id": "internship",
+      "source": "cv_grid_dynamics",
+      "visibility": "candidate_public",
+      "pl": "Od maja 2022 do kwietnia 2023 roku odbywałem staż frontendowy w Grid Dynamics. Tworzyłem interfejsy i integrowałem zewnętrzne API w projektach komercyjnych, korzystając z HTML, CSS, JavaScriptu, Reacta i Angulara.",
+      "en": "From May 2022 to April 2023 I was a frontend development intern at Grid Dynamics. I built interfaces and integrated third-party APIs on commercial projects using HTML, CSS, JavaScript, React and Angular."
+    },
+    {
+      "id": "team_practices",
+      "source": "cv_grid_dynamics",
+      "visibility": "candidate_public",
+      "pl": "Na stażu w Grid Dynamics pracowałem z systemem kontroli wersji, uczestniczyłem w przeglądach kodu i pracowałem w zespole stosującym Agile.",
+      "en": "At Grid Dynamics I used version control, participated in code reviews and worked on an Agile development team."
+    },
+    {
+      "id": "backend_skills",
+      "source": "cv_skills",
+      "visibility": "candidate_public",
+      "pl": "Wśród dodatkowych umiejętności backendowych wymieniam Node.js i Express.js, Python z Django i Flaskiem oraz PHP z Laravelem.",
+      "en": "My additional backend skills include Node.js and Express.js, Python with Django and Flask, and PHP with Laravel."
+    },
+    {
+      "id": "languages",
+      "source": "cv_languages",
+      "visibility": "candidate_public",
+      "pl": "Polski jest moim językiem ojczystym. Angielski znam na poziomie C1.",
+      "en": "Polish is my native language. My English is at C1 level."
+    },
+    {
+      "id": "fde_motivation",
+      "source": "candidate_motivation",
+      "visibility": "candidate_public",
+      "pl": "Do MKM Labs przyciąga mnie nacisk na AI. Dzięki AI pracuję szybciej i łatwiej mi wyjść poza samo pisanie kodu. Kiedy wiem, jak powinna działać funkcja, mogę z pomocą AI spojrzeć na nią od strony QA, rozpisać scenariusze testowe i uwzględnić przypadki brzegowe.",
+      "en": "What draws me to the Forward Deployed Engineer role at MKM Labs is the focus on AI. It helps me work faster and makes it easier to take on tasks beyond writing code. When I know how a feature should behave, I can use AI to look at it from a QA perspective, plan test scenarios and cover edge cases."
+    },
+    {
+      "id": "education",
+      "source": "cv_education",
+      "visibility": "candidate_public",
+      "pl": "Od października 2016 do lipca 2020 roku studiowałem telekomunikację na Politechnice Wrocławskiej. Wcześniej, od 2012 do 2016 roku, uczyłem się informatyki w ZSEEiM w Bielsku-Białej.",
+      "en": "From October 2016 to July 2020 I studied telecommunications at Wrocław University of Science and Technology. From 2012 to 2016 I studied computer science at ZSEEiM in Bielsko-Biała."
+    }
+  ]
+}

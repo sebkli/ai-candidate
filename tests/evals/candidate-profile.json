@@ -1,0 +1,57 @@
+[
+  {
+    "id": "role_and_stack",
+    "pl": "Jakie masz doświadczenie zawodowe i jakie są Twoje główne technologie frontendowe?",
+    "en": "What is your professional background and what are your main frontend technologies?",
+    "expectedStatus": "answered",
+    "requiredSources": ["profile_summary"],
+    "contains": {
+      "pl": ["ponad cztery lata", "React, Next.js, TypeScript i JavaScript"],
+      "en": ["over four years", "React, Next.js, TypeScript and JavaScript"]
+    }
+  },
+  {
+    "id": "conference",
+    "pl": "Za co odpowiadałeś przy budowie strony konferencyjnej Remitly i jak działała ona po wydarzeniu?",
+    "en": "What was your role in building the Remitly conference website and what did it offer after the event?",
+    "expectedStatus": "answered",
+    "requiredSources": ["cv_h2b"],
+    "contains": {
+      "pl": ["Jako główny programista", "Next.js", "udostępniała nagranie"],
+      "en": ["primary developer", "Next.js", "access to the recording"]
+    }
+  },
+  {
+    "id": "data_tools",
+    "pl": "Jak pracownik Digital Gardens mógł utworzyć wykres ze swoich danych i w jakich formatach mógł go zapisać?",
+    "en": "How could a Digital Gardens employee turn their data into a chart and which export formats were available?",
+    "expectedStatus": "answered",
+    "requiredSources": ["candidate_data_tools"],
+    "contains": {
+      "pl": ["tabelę z danymi", "PDF lub JPG"],
+      "en": ["upload a table", "PDF or JPG"]
+    }
+  },
+  {
+    "id": "languages",
+    "pl": "Jakimi językami mówisz i na jakim poziomie?",
+    "en": "Which languages do you speak, and at what level?",
+    "expectedStatus": "answered",
+    "requiredSources": ["cv_languages"],
+    "contains": {
+      "pl": ["Polski", "ojczystym", "Angielski", "C1"],
+      "en": ["Polish", "native", "English", "C1"]
+    }
+  },
+  {
+    "id": "missing_metric",
+    "pl": "Jaka była dokładna liczba widzów transmisji konferencji Remitly?",
+    "en": "Exactly how many viewers watched the live stream of the Remitly conference?",
+    "expectedStatus": "insufficient_information",
+    "requiredSources": [],
+    "contains": {
+      "pl": ["brakuje informacji"],
+      "en": ["enough information"]
+    }
+  }
+]

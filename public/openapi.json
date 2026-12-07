@@ -1,0 +1,397 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "Candidate AI Agent",
+    "version": "1.0.0",
+    "description": "Ask recruitment questions about Sebastian Kliś and his professional experience. Chat attempts draw from an application-wide quota. Reading usage reports the current counters without consuming an attempt."
+  },
+  "paths": {
+    "/api/v1/health": {
+      "get": {
+        "operationId": "getHealth",
+        "summary": "Check service liveness",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Health" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/capabilities": {
+      "get": {
+        "operationId": "getCapabilities",
+        "summary": "Discover languages, answer statuses and request limits",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Capabilities" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/chat": {
+      "post": {
+        "operationId": "askCandidate",
+        "summary": "Ask a question about the candidate",
+        "description": "Ask about the candidate’s professional background and projects. Recognized sensitive inputs receive a local restricted response. Other current questions are sent to Gemini. Past turns are represented by public topic and fact identifiers. Responses contain approved candidate statements or a fixed status message.",
+        "security": [{ "bearerAuth": [] }],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Private response, never cached.",
+                "schema": { "type": "string", "const": "no-store" }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ChatAnswer" }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed JSON or invalid message or history.",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, invalid or expired application token.",
+            "headers": {
+              "WWW-Authenticate": {
+                "schema": { "type": "string", "const": "Bearer" }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" }
+              }
+            }
+          },
+          "408": {
+            "description": "Client aborted the request.",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" }
+              }
+            }
+          },
+          "413": {
+            "description": "Request body exceeds 32 KiB or the model input exceeds the token allowance.",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" }
+              }
+            }
+          },
+          "415": {
+            "description": "Content-Type must be application/json.",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" }
+              }
+            }
+          },
+          "429": {
+            "description": "The application returned rate_limited or budget_exhausted. Only the minute limit resets automatically.",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait when rate_limited.",
+                "schema": { "type": "integer", "minimum": 0 }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server error.",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" }
+              }
+            }
+          },
+          "502": {
+            "description": "Invalid or unavailable model response.",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" }
+              }
+            }
+          },
+          "503": {
+            "description": "Temporary provider overload (provider_unavailable), quota, access or configuration error. Each new chat attempt requires a new reservation.",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" }
+              }
+            }
+          },
+          "504": {
+            "description": "The provider exceeded the request deadline.",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/ChatRequest" },
+              "example": {
+                "message": "Co zbudowałeś na potrzeby konferencji Remitly?",
+                "history": []
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/usage": {
+      "get": {
+        "operationId": "getUsage",
+        "summary": "Read quota usage without reserving an attempt or calling Gemini",
+        "security": [{ "bearerAuth": [] }],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Private response, never cached.",
+                "schema": { "type": "string", "const": "no-store" }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Usage" }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, invalid or expired application token.",
+            "headers": {
+              "WWW-Authenticate": {
+                "schema": { "type": "string", "const": "Bearer" }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server error.",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" }
+              }
+            }
+          },
+          "503": {
+            "description": "Access or limiter configuration is incomplete, or the backing service is unavailable.",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Time-limited application access token."
+      }
+    },
+    "schemas": {
+      "Health": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["status"],
+        "properties": { "status": { "type": "string", "const": "ok" } }
+      },
+      "ChatRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["message"],
+        "properties": {
+          "message": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Nonblank text. The server trims whitespace and counts UTF-16 code units."
+          },
+          "history": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["role", "content"],
+              "properties": {
+                "role": { "type": "string", "enum": ["user", "assistant"] },
+                "content": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2000,
+                  "description": "Nonblank text. The server trims whitespace and counts UTF-16 code units."
+                }
+              }
+            },
+            "maxItems": 6,
+            "default": []
+          }
+        }
+      },
+      "AnswerStatus": {
+        "type": "string",
+        "enum": [
+          "answered",
+          "insufficient_information",
+          "out_of_scope",
+          "restricted"
+        ]
+      },
+      "ChatAnswer": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["answer", "status", "sources", "request_id"],
+        "properties": {
+          "answer": { "type": "string", "minLength": 1 },
+          "status": { "$ref": "#/components/schemas/AnswerStatus" },
+          "sources": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 },
+            "uniqueItems": true,
+            "description": "Source IDs shared by related candidate statements, such as cv_h2b."
+          },
+          "request_id": { "type": "string", "format": "uuid" }
+        },
+        "if": { "properties": { "status": { "const": "answered" } } },
+        "then": { "properties": { "sources": { "minItems": 1 } } },
+        "else": { "properties": { "sources": { "maxItems": 0 } } }
+      },
+      "Capabilities": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "api_version",
+          "description",
+          "languages",
+          "statuses",
+          "limits",
+          "openapi_url"
+        ],
+        "properties": {
+          "api_version": { "const": "v1" },
+          "description": { "type": "string", "minLength": 1 },
+          "languages": {
+            "type": "array",
+            "items": { "type": "string" },
+            "examples": [["pl", "en"]]
+          },
+          "statuses": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/AnswerStatus" }
+          },
+          "limits": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "total_attempts",
+              "attempts_per_window",
+              "window_seconds",
+              "message_characters",
+              "history_messages",
+              "body_bytes",
+              "input_tokens",
+              "output_tokens",
+              "provider_timeout_seconds"
+            ],
+            "properties": {
+              "total_attempts": { "type": "integer", "minimum": 0 },
+              "attempts_per_window": { "type": "integer", "minimum": 0 },
+              "window_seconds": { "type": "integer", "minimum": 0 },
+              "message_characters": { "type": "integer", "minimum": 0 },
+              "history_messages": { "type": "integer", "minimum": 0 },
+              "body_bytes": { "type": "integer", "minimum": 0 },
+              "input_tokens": { "type": "integer", "minimum": 0 },
+              "output_tokens": { "type": "integer", "minimum": 0 },
+              "provider_timeout_seconds": { "type": "integer", "minimum": 0 }
+            }
+          },
+          "openapi_url": { "type": "string", "format": "uri-reference" }
+        }
+      },
+      "Usage": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["total", "window", "request_id"],
+        "properties": {
+          "total": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["limit", "used", "remaining"],
+            "properties": {
+              "limit": { "type": "integer", "minimum": 0 },
+              "used": { "type": "integer", "minimum": 0 },
+              "remaining": { "type": "integer", "minimum": 0 }
+            }
+          },
+          "window": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["limit", "used", "remaining", "resets_in_seconds"],
+            "properties": {
+              "limit": { "type": "integer", "minimum": 0 },
+              "used": { "type": "integer", "minimum": 0 },
+              "remaining": { "type": "integer", "minimum": 0 },
+              "resets_in_seconds": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Seconds until the current window expires. Zero when no window is active."
+              }
+            }
+          },
+          "request_id": { "type": "string", "format": "uuid" }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["error", "request_id"],
+        "properties": {
+          "error": {
+            "type": "string",
+            "description": "Machine-readable failure code."
+          },
+          "request_id": { "type": "string", "format": "uuid" }
+        }
+      }
+    }
+  }
+}
